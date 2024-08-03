@@ -1,7 +1,7 @@
 ## RAW Query to Create Database Schema
 
--- Create dis_degree_applications table
-CREATE TABLE dis_degree_applications (
+-- Create ep_dis_degree_applications table
+CREATE TABLE ep_dis_degree_applications (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cnic VARCHAR(15) NOT NULL,
     name_english VARCHAR(255) NOT NULL,
@@ -35,8 +35,8 @@ CREATE TABLE dis_degree_applications (
     UNIQUE KEY unique_application (cnic, session, program, degree_type, branch_id)
 );
 
--- Create dis_fee_challans table
-CREATE TABLE dis_fee_challans (
+-- Create ep_dis_fee_challans table
+CREATE TABLE ep_dis_fee_challans (
     id INT AUTO_INCREMENT PRIMARY KEY,
     application_id INT NOT NULL,
     amount DECIMAL(10, 2) NOT NULL,
@@ -44,11 +44,11 @@ CREATE TABLE dis_fee_challans (
     branch_id INT NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (application_id) REFERENCES dis_degree_applications(id)
+    FOREIGN KEY (application_id) REFERENCES ep_dis_degree_applications(id)
 );
 
--- Create dis_degree_verifications table
-CREATE TABLE dis_degree_verifications (
+-- Create ep_dis_degree_verifications table
+CREATE TABLE ep_dis_degree_verifications (
     id INT AUTO_INCREMENT PRIMARY KEY,
     application_id INT NOT NULL,
     verified_by INT NOT NULL,
@@ -58,11 +58,11 @@ CREATE TABLE dis_degree_verifications (
     branch_id INT NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (application_id) REFERENCES dis_degree_applications(id)
+    FOREIGN KEY (application_id) REFERENCES ep_dis_degree_applications(id)
 );
 
--- Create dis_degrees table
-CREATE TABLE dis_degrees (
+-- Create ep_dis_degrees table
+CREATE TABLE ep_dis_degrees (
     id INT AUTO_INCREMENT PRIMARY KEY,
     application_id INT NOT NULL,
     degree_number VARCHAR(50) NOT NULL,
@@ -72,19 +72,19 @@ CREATE TABLE dis_degrees (
     branch_id INT NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (application_id) REFERENCES dis_degree_applications(id)
+    FOREIGN KEY (application_id) REFERENCES ep_dis_degree_applications(id)
 );
 
--- Create dis_branches table
-CREATE TABLE dis_branches (
+-- Create ep_dis_branches table
+CREATE TABLE ep_dis_branches (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Create dis_special_requests table
-CREATE TABLE dis_special_requests (
+-- Create ep_dis_special_requests table
+CREATE TABLE ep_dis_special_requests (
     id INT AUTO_INCREMENT PRIMARY KEY,
     application_id INT NOT NULL,
     request_type ENUM('Unsubmit', 'Review Petition') NOT NULL,
@@ -93,11 +93,11 @@ CREATE TABLE dis_special_requests (
     branch_id INT NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (application_id) REFERENCES dis_degree_applications(id)
+    FOREIGN KEY (application_id) REFERENCES ep_dis_degree_applications(id)
 );
 
--- Create dis_degree_dispatch table
-CREATE TABLE dis_degree_dispatch (
+-- Create ep_dis_degree_dispatch table
+CREATE TABLE ep_dis_degree_dispatch (
     id INT AUTO_INCREMENT PRIMARY KEY,
     degree_id INT NOT NULL,
     dispatch_date DATE NOT NULL,
@@ -109,5 +109,6 @@ CREATE TABLE dis_degree_dispatch (
     branch_id INT NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (degree_id) REFERENCES dis_degrees(id)
+    FOREIGN KEY (degree_id) REFERENCES ep_dis_degrees(id)
 );
+

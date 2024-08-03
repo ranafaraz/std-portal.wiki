@@ -22,6 +22,7 @@
    - `dispatchers` table to store dispatcher details.
    - `superadmins` table to store superadmin details.
    - `degree_applications` table to store application details.
+   - Add `branch_id` to each table to support multi-tenancy.
 
 2. **Modify Existing Tables:**
    - Add necessary foreign keys to link the new tables with existing user management tables.
@@ -55,8 +56,8 @@
    - Implement functionality to update dispatch details and track status.
 
 6. **Superadmin Module:**
-   - Develop the interface for superadmins to assign roles and manage users.
-   - Ensure role-based access control is implemented.
+   - Develop the interface for superadmins to assign roles, manage users, and handle subscription plans.
+   - Implement role-based access control and subscription management features.
 
 === Integration and Testing
 

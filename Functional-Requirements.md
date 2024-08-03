@@ -1,8 +1,6 @@
-Welcome to the std-portal wiki!
 = SPEC-1: Degree Issuance System for The Islamia University of Bahawalpur
 :sectnums:
 :toc:
-
 
 == Background
 
@@ -15,6 +13,7 @@ The Degree Issuance System will streamline the process of degree application, ve
 The Degree Issuance System for The Islamia University of Bahawalpur has the following requirements, prioritized using the MoSCoW method:
 
 === Must-Have
+
 - Applicant signup and profile creation on the e-portal.
 - Three options for applicants to proceed: University's Regular Student, Affiliated Colleges Student, and Private Student.
 - Application process for degrees with or without urgent fee and medal applications.
@@ -26,17 +25,31 @@ The Degree Issuance System for The Islamia University of Bahawalpur has the foll
 - Manual and automated record verification processes.
 - Printing of degrees with QR codes for authenticity.
 - List of degrees for dispatch and tracking.
+- **SaaS-Based System:**
+  - Add `branch_id` to every relation to support multi-tenancy.
+  - Develop a super-admin panel to manage access and subscription plans for different universities.
+  - Develop an admin panel for each university to manage their content.
+  - Collect required information about students and their degrees via APIs, storing it with the relevant `branch_id`.
+  - Maintain detailed change logs for all CRUD operations.
+  - Implement the workflow for future degree verification requests.
+  - Plan for future integration with blockchain technology to maintain the integrity of records.
 
 === Should-Have
+
 - Officer’s ability to set up convocation dates and fees.
 - Admin's privilege to edit applications with logged changes.
 - Review petition process for applicants.
 - Application status updates at each workflow step.
-- SAAS-based system implementation.
 
 === Could-Have
+
 - Bulk and individual printing of degrees.
 - Watermark and security features on the degree's digital representation.
 
 === Won’t Have
+
 - Any features not explicitly mentioned in the functional and non-functional requirements.
+
+== Method
+
+(TBD)

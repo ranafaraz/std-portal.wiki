@@ -112,3 +112,18 @@ CREATE TABLE ep_dis_degree_dispatch (
     FOREIGN KEY (degree_id) REFERENCES ep_dis_degrees(id)
 );
 
+-- Degree Fee
+CREATE TABLE ep_dis_fees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    branch_id INT NOT NULL,
+    student_type ENUM('universityRegular', 'affiliatedCollege', 'privateStudent') NOT NULL,
+    application_type ENUM('convocation', 'goldMedal', 'silverMedal', 'bronzeMedal', 'generalFee', 'urgentFee', 'duplicateFee') NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL,
+    applicable_from DATE NOT NULL,
+    applicable_upto DATE,
+    is_active TINYINT(1) DEFAULT 1,
+    created_by INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_by INT,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

@@ -127,3 +127,43 @@ CREATE TABLE ep_dis_fees (
     updated_by INT,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+-- Document Types
+CREATE TABLE ep_dis_document_types (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    branch_id INT DEFAULT 1,
+    document_type_name VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_branch_document_types FOREIGN KEY (branch_id) REFERENCES ep_disbranch(id) ON DELETE RESTRICT
+);
+
+-- Document Requirements
+CREATE TABLE ep_dis_document_requirements (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    branch_id INT DEFAULT 1,
+    student_type VARCHAR(255) NOT NULL,
+    application_type VARCHAR(255) NOT NULL,
+    document_type_id INT NOT NULL,
+    is_mandatory BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_document_type FOREIGN KEY (document_type_id) REFERENCES ep_dis_document_types(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_branch_document_requirements FOREIGN KEY (branch_id) REFERENCES ep_dis_branch(id) ON DELETE RESTRICT
+);
+
+-- Table 3: Uploaded Documents
+CREATE TABLE ep_dis_uploaded_documents (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    branch_id INT DEFAULT 1,
+    student_type VARCHAR(255) NOT NULL,
+    application_type VARCHAR(255) NOT NULL,
+    document_type_id INT NOT NULL,
+    document_path VARCHAR(1024) NOT NULL,
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_document_type_upload FOREIGN KEY (document_type_id) REFERENCES ep_dis_document_types(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_branch_uploaded_documents FOREIGN KEY (branch_id) REFERENCES ep_dis_branche(id) ON DELETE RESTRICT
+);
+
